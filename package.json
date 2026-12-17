@@ -1,0 +1,346 @@
+{
+  "name": "claude-account-switch",
+  "displayName": "Claude Account Switch",
+  "description": "Adds a button to the Claude Code Sessions view that switches between Claude accounts (config folders) without reloading VS Code.",
+  "version": "0.2.0",
+  "publisher": "dara-local",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "extensionDependencies": [
+    "anthropic.claude-code"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Claude Account Switch",
+      "properties": {
+        "claudeAccountSwitch.accounts": {
+          "type": "array",
+          "scope": "application",
+          "default": [
+            {
+              "name": "Default",
+              "configDir": "~/.claude",
+              "icon": "account"
+            }
+          ],
+          "markdownDescription": "Your Claude accounts. Each one is a config folder where `claude` keeps that account's login. With two accounts the button flips between them; with more it shows a list.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "configDir"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Label shown in the list and notices."
+              },
+              "configDir": {
+                "type": "string",
+                "description": "The account's config folder (CLAUDE_CONFIG_DIR). `~` is your home folder; ~/.claude is the default account."
+              },
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "account",
+                  "person",
+                  "home",
+                  "mortar-board",
+                  "briefcase",
+                  "organization",
+                  "beaker",
+                  "rocket",
+                  "star-full",
+                  "heart",
+                  "globe",
+                  "key",
+                  "flame",
+                  "zap",
+                  "coffee",
+                  "book",
+                  "tools"
+                ],
+                "default": "account",
+                "description": "Icon shown in the Sessions title bar while this account is active."
+              }
+            }
+          }
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "claudeAccountSwitch.switch",
+        "title": "Claude: Switch Account"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.account",
+        "title": "Switch Claude account",
+        "icon": "$(account)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.person",
+        "title": "Switch Claude account",
+        "icon": "$(person)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.home",
+        "title": "Switch Claude account",
+        "icon": "$(home)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.mortar-board",
+        "title": "Switch Claude account",
+        "icon": "$(mortar-board)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.briefcase",
+        "title": "Switch Claude account",
+        "icon": "$(briefcase)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.organization",
+        "title": "Switch Claude account",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.beaker",
+        "title": "Switch Claude account",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.rocket",
+        "title": "Switch Claude account",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.star-full",
+        "title": "Switch Claude account",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.heart",
+        "title": "Switch Claude account",
+        "icon": "$(heart)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.globe",
+        "title": "Switch Claude account",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.key",
+        "title": "Switch Claude account",
+        "icon": "$(key)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.flame",
+        "title": "Switch Claude account",
+        "icon": "$(flame)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.zap",
+        "title": "Switch Claude account",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.coffee",
+        "title": "Switch Claude account",
+        "icon": "$(coffee)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.book",
+        "title": "Switch Claude account",
+        "icon": "$(book)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.tools",
+        "title": "Switch Claude account",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "claudeAccountSwitch.switch.question",
+        "title": "Switch Claude account",
+        "icon": "$(question)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeAccountSwitch.switch.account",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'account'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.person",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'person'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.home",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'home'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.mortar-board",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'mortar-board'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.briefcase",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'briefcase'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.organization",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'organization'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.beaker",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'beaker'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.rocket",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'rocket'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.star-full",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'star-full'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.heart",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'heart'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.globe",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'globe'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.key",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'key'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.flame",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'flame'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.zap",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'zap'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.coffee",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'coffee'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.book",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'book'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.tools",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'tools'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.question",
+          "when": "view == claudeVSCodeSessionsList && claudeAccountSwitch.icon == 'question'",
+          "group": "navigation@0"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "claudeAccountSwitch.switch.account",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.person",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.home",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.mortar-board",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.briefcase",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.organization",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.beaker",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.rocket",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.star-full",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.heart",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.globe",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.key",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.flame",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.zap",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.coffee",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.book",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.tools",
+          "when": "false"
+        },
+        {
+          "command": "claudeAccountSwitch.switch.question",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaraSamii/claude-account-switch"
+  }
+}
