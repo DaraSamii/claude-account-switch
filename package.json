@@ -70,6 +70,12 @@
               }
             }
           }
+        },
+        "claudeAccountSwitch.auto": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "description": "Select the best account for new sessions automatically, from the usage of each account. Selecting an account with the button turns this off."
         }
       }
     },
@@ -77,6 +83,10 @@
       {
         "command": "claudeAccountSwitch.switch",
         "title": "Claude: Switch Account"
+      },
+      {
+        "command": "claudeAccountSwitch.selectAutomatically",
+        "title": "Claude: Select Account Automatically"
       },
       {
         "command": "claudeAccountSwitch.switch.account",
