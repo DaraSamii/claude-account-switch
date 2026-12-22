@@ -60,11 +60,13 @@ async function freshState(account) {
 }
 
 let checking = false;
+let lastCheck = 0;
 
 // Without a click, only the window in use does the check, and only one check at a time.
 async function updateAuto(clicked) {
   if (!isAuto() || (!clicked && (checking || !vscode.window.state.focused))) return;
   checking = true;
+  lastCheck = Date.now();
   try {
     const list = accounts();
     const choice = best(await Promise.all(list.map(freshState)), Date.now());
@@ -128,7 +130,8 @@ function activate(context) {
     vscode.workspace.onDidChangeConfiguration(e => {
       if (e.affectsConfiguration(`${SECTION}.${KEY}`) || e.affectsConfiguration('claudeAccountSwitch')) refresh();
     }),
-    vscode.window.onDidChangeWindowState(() => updateAuto()),
+    // Not at each focus change: if the usage refresh fails, each check starts claude again.
+    vscode.window.onDidChangeWindowState(() => { if (Date.now() - lastCheck >= AUTO_INTERVAL_MS) updateAuto(); }),
     { dispose: () => clearInterval(timer) },
   );
   refresh();

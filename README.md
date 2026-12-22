@@ -49,7 +49,7 @@ Auto reads the 5-hour and weekly usage that Claude Code saves for each account. 
 2. The account with the most quota left.
 3. If all accounts are full, the account that has quota again first.
 
-The check runs at startup, when you go to the window, and every 5 minutes. If the usage is not known, the account does not change.
+The check runs at startup, every 5 minutes, and when you go to the window if the last check is more than 5 minutes old. If the usage is not known, the account does not change.
 
 ## Icons
 
