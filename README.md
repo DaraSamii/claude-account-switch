@@ -17,10 +17,14 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
    ```
    Optional shell alias: `alias claude-personal='CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude'`
 
-2. **Install the extension.** Build the `.vsix` (see "Build from source" below), then:
+2. **Build and install the extension.** You need `git`, Node.js and the `code` command:
    ```sh
-   code --install-extension claude-account-switch-0.2.0.vsix
+   git clone https://github.com/DaraSamii/claude-account-switch
+   cd claude-account-switch
+   npx @vscode/vsce package -o claude-account-switch.vsix
+   code --install-extension claude-account-switch.vsix
    ```
+   This also installs the Claude Code extension if you do not have it.
 
 3. **List your accounts** in your user `settings.json` (Ctrl+Shift+P → "Preferences: Open User Settings (JSON)"):
    ```json
@@ -58,10 +62,9 @@ Pick one per account:
 
 They are [VS Code codicons](https://microsoft.github.io/vscode-codicons/dist/codicon.html). VS Code only lets an extension show title-bar icons that it declares in advance, so the list is fixed.
 
-## Build from source
+## Test
 
 ```sh
-npx @vscode/vsce package
 node test.js    # checks the account-matching and Auto logic
 ```
 
