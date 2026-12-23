@@ -10,14 +10,14 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
 
 ## Setup
 
-1. **Log in once per account in the terminal**, each with its own folder:
+1. **Log in once per account in the terminal**, each with its own folder. You need the `claude` CLI:
    ```sh
    claude                                         # first account, uses ~/.claude
    CLAUDE_CONFIG_DIR=~/.claude-personal claude    # second account
    ```
    Optional shell alias: `alias claude-personal='CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude'`
 
-2. **Build and install the extension.** You need `git`, Node.js and the `code` command:
+2. **Build and install the extension.** You need `git`, Node.js 22 or newer and the `code` command:
    ```sh
    git clone https://github.com/DaraSamii/claude-account-switch
    cd claude-account-switch
@@ -30,8 +30,7 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
    ```json
    "claudeAccountSwitch.accounts": [
      { "name": "Work",     "configDir": "~/.claude",          "icon": "briefcase" },
-     { "name": "Personal", "configDir": "~/.claude-personal", "icon": "home" },
-     { "name": "Lab",      "configDir": "~/.claude-lab",      "icon": "beaker" }
+     { "name": "Personal", "configDir": "~/.claude-personal", "icon": "home" }
    ]
    ```
 
@@ -41,7 +40,7 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
 - With two accounts, a click cycles through the first account, the second account and Auto. With three or more, a click opens a list.
 - The same switch is in the Command Palette as **Claude: Switch Account**.
 - **Claude: Select Account Automatically** in the Command Palette turns on Auto (see below).
-- A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts.
+- A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts. A click then opens the list.
 
 ## Auto
 
