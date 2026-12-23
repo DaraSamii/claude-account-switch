@@ -34,14 +34,14 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
 ## Use
 
 - The button sits at the top right of the **Claude Code: Sessions** view and shows the icon of the active account.
-- With two accounts, a click switches to the other one. With three or more, a click opens a list.
+- With two accounts, a click cycles through the first account, the second account and Auto. With three or more, a click opens a list.
 - The same switch is in the Command Palette as **Claude: Switch Account**.
 - **Claude: Select Account Automatically** in the Command Palette turns on Auto (see below).
 - A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts.
 
 ## Auto
 
-With Auto on, new sessions use the best account, and the button shows the `zap` icon. The list also has an **Auto** item. While Auto is on, a click always opens the list. Select an account to turn Auto off.
+With Auto on, new sessions use the best account, and the button shows the `zap` icon. The list also has an **Auto** item. Select an account to turn Auto off; with two accounts, a click on the button in Auto selects the first account.
 
 Auto reads the 5-hour and weekly usage that Claude Code saves for each account. If the numbers are more than 5 minutes old, it runs `claude -p /usage` for that account, which sends no prompt to a model. It selects in this order:
 

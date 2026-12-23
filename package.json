@@ -28,7 +28,7 @@
               "icon": "account"
             }
           ],
-          "markdownDescription": "Your Claude accounts. Each one is a config folder where `claude` keeps that account's login. With two accounts the button flips between them; with more it shows a list.",
+          "markdownDescription": "Your Claude accounts. Each one is a config folder where `claude` keeps that account's login. With two accounts the button cycles through them and Auto; with more it shows a list.",
           "items": {
             "type": "object",
             "required": [
