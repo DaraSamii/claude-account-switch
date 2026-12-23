@@ -2,7 +2,7 @@
   "name": "claude-account-switch",
   "displayName": "Claude Account Switch",
   "description": "Adds a button to the Claude Code Sessions view that switches between Claude accounts (config folders) without reloading VS Code.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "dara-local",
   "engines": {
     "vscode": "^1.94.0"
