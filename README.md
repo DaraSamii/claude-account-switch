@@ -10,38 +10,41 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
 
 ## Setup
 
-1. **Log in once per account in the terminal**, each with its own folder:
+1. **Log in once per account in the terminal**, each with its own folder. You need the `claude` CLI:
    ```sh
    claude                                         # first account, uses ~/.claude
    CLAUDE_CONFIG_DIR=~/.claude-personal claude    # second account
    ```
    Optional shell alias: `alias claude-personal='CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude'`
 
-2. **Install the extension.** Build the `.vsix` (see "Build from source" below), then:
+2. **Build and install the extension.** You need `git`, Node.js 22 or newer and the `code` command:
    ```sh
-   code --install-extension claude-account-switch-0.2.0.vsix
+   git clone https://github.com/DaraSamii/claude-account-switch
+   cd claude-account-switch
+   npx @vscode/vsce package -o claude-account-switch.vsix
+   code --install-extension claude-account-switch.vsix
    ```
+   This also installs the Claude Code extension if you do not have it.
 
 3. **List your accounts** in your user `settings.json` (Ctrl+Shift+P → "Preferences: Open User Settings (JSON)"):
    ```json
    "claudeAccountSwitch.accounts": [
      { "name": "Work",     "configDir": "~/.claude",          "icon": "briefcase" },
-     { "name": "Personal", "configDir": "~/.claude-personal", "icon": "home" },
-     { "name": "Lab",      "configDir": "~/.claude-lab",      "icon": "beaker" }
+     { "name": "Personal", "configDir": "~/.claude-personal", "icon": "home" }
    ]
    ```
 
 ## Use
 
 - The button sits at the top right of the **Claude Code: Sessions** view and shows the icon of the active account.
-- With two accounts, a click switches to the other one. With three or more, a click opens a list.
+- With two accounts, a click cycles through the first account, the second account and Auto. With three or more, a click opens a list.
 - The same switch is in the Command Palette as **Claude: Switch Account**.
 - **Claude: Select Account Automatically** in the Command Palette turns on Auto (see below).
-- A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts.
+- A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts. A click then opens the list.
 
 ## Auto
 
-With Auto on, new sessions use the best account, and the button shows the `zap` icon. The list also has an **Auto** item. While Auto is on, a click always opens the list. Select an account to turn Auto off.
+With Auto on, new sessions use the best account, and the button shows the `zap` icon. The list also has an **Auto** item. Select an account to turn Auto off; with two accounts, a click on the button in Auto selects the first account.
 
 Auto reads the 5-hour and weekly usage that Claude Code saves for each account. If the numbers are more than 5 minutes old, it runs `claude -p /usage` for that account, which sends no prompt to a model. It selects in this order:
 
@@ -58,10 +61,9 @@ Pick one per account:
 
 They are [VS Code codicons](https://microsoft.github.io/vscode-codicons/dist/codicon.html). VS Code only lets an extension show title-bar icons that it declares in advance, so the list is fixed.
 
-## Build from source
+## Test
 
 ```sh
-npx @vscode/vsce package
 node test.js    # checks the account-matching and Auto logic
 ```
 

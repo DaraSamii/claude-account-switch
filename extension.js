@@ -101,8 +101,11 @@ async function switchAccount() {
   const i = activeIndex(currentEnv(), list, HOME);
   let next;
 
-  if (list.length === 2 && i >= 0 && !isAuto()) {
-    next = list[1 - i];
+  // Two accounts: a click cycles first account, second account, Auto.
+  if (list.length === 2 && (i >= 0 || isAuto())) {
+    if (isAuto()) next = list[0];
+    else if (i === 0) next = list[1];
+    else return startAuto();
   } else {
     const items = list.map((a, k) => ({
       label: `$(${a.icon || 'account'}) ${a.name}`, description: a.configDir, detail: k === i ? 'active' : undefined, account: a,
