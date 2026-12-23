@@ -36,7 +36,20 @@ The `claude` CLI keeps each account's login in a config folder, chosen by the `C
 - The button sits at the top right of the **Claude Code: Sessions** view and shows the icon of the active account.
 - With two accounts, a click switches to the other one. With three or more, a click opens a list.
 - The same switch is in the Command Palette as **Claude: Switch Account**.
+- **Claude: Select Account Automatically** in the Command Palette turns on Auto (see below).
 - A question-mark icon means the current `CLAUDE_CONFIG_DIR` matches none of your accounts.
+
+## Auto
+
+With Auto on, new sessions use the best account, and the button shows the `zap` icon. The list also has an **Auto** item. While Auto is on, a click always opens the list. Select an account to turn Auto off.
+
+Auto reads the 5-hour and weekly usage that Claude Code saves for each account. If the numbers are more than 5 minutes old, it runs `claude -p /usage` for that account, which sends no prompt to a model. It selects in this order:
+
+1. An account with 20% or more left in both limits. If there is more than one, the account whose week resets first, because its unused quota is lost first.
+2. The account with the most quota left.
+3. If all accounts are full, the account that has quota again first.
+
+The check runs at startup, every 5 minutes, and when you go to the window if the last check is more than 5 minutes old. If the usage is not known, the account does not change.
 
 ## Icons
 
@@ -49,14 +62,15 @@ They are [VS Code codicons](https://microsoft.github.io/vscode-codicons/dist/cod
 
 ```sh
 npx @vscode/vsce package
-node test.js    # checks the account-matching logic
+node test.js    # checks the account-matching and Auto logic
 ```
 
 ## Limits
 
 - The setting is global, so the switch affects every VS Code window. Claude Code reads the setting when it starts a session, so sessions that are already open should keep their account (read from the Claude Code extension's code, not observed).
-- Written on Linux against Claude Code extension 2.1.351. The account switch has not yet been tried by hand; `node test.js` checks only the account-matching logic. Not tried on macOS or Windows.
+- Written on Linux against Claude Code extension 2.1.351. The account switch has not yet been tried by hand; `node test.js` checks only the account-matching and Auto logic. Not tried on macOS or Windows.
 - The button relies on the Sessions view id (`claudeVSCodeSessionsList`) in the Claude Code extension. If a future version renames that view, the button disappears; the Command Palette entry still works.
+- Auto needs the `claude` command in `PATH` or `~/.local/bin`. It reads `cachedUsageUtilization` in `.claude.json`, which is not a documented format and can change.
 - Not affiliated with or endorsed by Anthropic.
 
 ## License
